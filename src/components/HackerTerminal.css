@@ -22,9 +22,32 @@ body {
 
 /* Historique des commandes */
 .history {
-  height: 70vh;
+  height: 60vh;
   overflow-y: auto;
   margin-bottom: 10px;
+}
+
+.shortcut-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.shortcut-buttons button {
+  background: transparent;
+  border: 1px solid #00ff41;
+  color: #00ff41;
+  padding: 8px 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shortcut-buttons button:hover,
+.shortcut-buttons button:focus {
+  background: #00ff41;
+  color: black;
+  outline: none;
 }
 
 /* Ligne d'entrée */

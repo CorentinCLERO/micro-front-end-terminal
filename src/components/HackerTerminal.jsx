@@ -13,21 +13,23 @@ export default function Terminal() {
 
     let payload = null;
     if (cmd === "storm") {
-      payload = { command: 'storm', level: 2 };
+      payload = { command: "storm", level: 2 };
     } else if (cmd === "storm max") {
-      payload = { command: 'storm', level: 3 };
+      payload = { command: "storm", level: 3 };
     } else if (cmd === "blackout") {
-      payload = { command: 'blackout', level: 2 };
+      payload = { command: "blackout", level: 2 };
     } else if (cmd === "riot") {
-      payload = { command: 'riot', level: 2 };
+      payload = { command: "riot", level: 2 };
     } else if (cmd === "drones") {
-      payload = { command: 'drones', level: 1 };
+      payload = { command: "drones", level: 1 };
     } else if (cmd === "love") {
-      payload = { command: 'love', level: 1 };
+      payload = { command: "love", level: 1 };
     } else if (cmd === "reset") {
-      payload = { command: 'reset', level: 0 };
+      payload = { command: "reset", level: 0 };
     } else if (cmd === "help") {
-      newHistory.push("Commands: storm | storm max | blackout | riot | drones | love | reset");
+      newHistory.push(
+        "Commands: storm | storm max | blackout | riot | drones | love | reset",
+      );
       setHistory(newHistory);
       setCommand("");
       return;
@@ -40,7 +42,7 @@ export default function Terminal() {
 
     // Emit the event
     console.log("Emitting hacker:command", payload);
-    eventBus.emit('hacker:command', payload);
+    eventBus.emit("hacker:command", payload);
     newHistory.push(`Command '${cmd}' executed`);
 
     setHistory(newHistory);
@@ -48,18 +50,33 @@ export default function Terminal() {
   };
 
   const handleStorm = () => {
-    eventBus.emit('hacker:command', { command: 'storm', level: 2 });
-    setHistory([...history, `root@neocity:~$ storm`, `Command 'storm' executed`]);
+    console.log("Emitting hacker:command", { command: "storm", level: 2 });
+    eventBus.emit("hacker:command", { command: "storm", level: 2 });
+    setHistory([
+      ...history,
+      `root@neocity:~$ storm`,
+      `Command 'storm' executed`,
+    ]);
   };
 
   const handleBlackout = () => {
-    eventBus.emit('hacker:command', { command: 'blackout', level: 2 });
-    setHistory([...history, `root@neocity:~$ blackout`, `Command 'blackout' executed`]);
+    console.log("Emitting hacker:command", { command: "blackout", level: 2 });
+    eventBus.emit("hacker:command", { command: "blackout", level: 2 });
+    setHistory([
+      ...history,
+      `root@neocity:~$ blackout`,
+      `Command 'blackout' executed`,
+    ]);
   };
 
   const handleReset = () => {
-    eventBus.emit('hacker:command', { command: 'reset', level: 0 });
-    setHistory([...history, `root@neocity:~$ reset`, `Command 'reset' executed`]);
+    console.log("Emitting hacker:command", { command: "reset", level: 2 });
+    eventBus.emit("hacker:command", { command: "reset", level: 0 });
+    setHistory([
+      ...history,
+      `root@neocity:~$ reset`,
+      `Command 'reset' executed`,
+    ]);
   };
 
   return (
@@ -84,6 +101,18 @@ export default function Terminal() {
           autoComplete="off"
         />
       </form>
+
+      <div className="shortcut-buttons">
+        <button type="button" onClick={handleStorm}>
+          storm
+        </button>
+        <button type="button" onClick={handleBlackout}>
+          blackout
+        </button>
+        <button type="button" onClick={handleReset}>
+          reset
+        </button>
+      </div>
     </div>
   );
 }
